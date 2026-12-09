@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <stdbool.h>
 
@@ -80,7 +81,8 @@ void findIntersection(int setA[], int sizeA,
 
 // Find Difference
 void findDifference(int setA[], int sizeA,
-                    int setB[], int sizeB)
+                    int setB[], int sizeB,
+                    char label[])
 {
     int setC[MAX];
     int sizeC = 0;
@@ -93,7 +95,7 @@ void findDifference(int setA[], int sizeA,
         }
     }
 
-    printf("Difference (A - B): ");
+    printf("%s: ", label);
     printSet(setC, sizeC);
 }
 
@@ -117,9 +119,11 @@ int main()
 
     findIntersection(setA, sizeA, setB, sizeB);
 
-    findDifference(setA, sizeA, setB, sizeB);
+    findDifference(setA, sizeA, setB, sizeB,
+                   "Difference (A - B)");
 
-    findDifference(setB, sizeB, setA, sizeA);
+    findDifference(setB, sizeB, setA, sizeA,
+                   "Difference (B - A)");
 
     return 0;
 }
